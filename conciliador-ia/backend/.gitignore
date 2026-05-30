@@ -1,0 +1,51 @@
+# Ambientes Virtuais
+.venv/
+venv/
+env/
+
+# Cache do Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Arquivos compilados
+*.so
+
+# Configurações locais e segredos
+.env
+.env.*
+*.pem
+*.key
+
+# Arquivos de log
+logs/
+*.log
+
+# Arquivos temporários
+tmp/
+temp/
+
+# Ferramentas Python
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Build e distribuição
+build/
+dist/
+*.egg-info/
+
+# IDEs e editores
+.vscode/
+.idea/
+*.swp
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# Dados locais (se não fizerem parte do projeto)
+*.xlsx
+*.csv
