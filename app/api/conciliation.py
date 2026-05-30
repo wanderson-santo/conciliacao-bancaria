@@ -1,9 +1,11 @@
 from fastapi import APIRouter, File, UploadFile, HTTPException, Form
 from fastapi.responses import StreamingResponse
+from app.core.schemas import UploadResponse, TaskStatusResponse
 import pandas as pd
 
 from app.services.file_parser import parse_excel_or_csv, validate_columns
 from app.services.exporter import export_to_excel_buffer
+
 
 # Importando o Celery e a nossa Tarefa
 from app.workers.celery_app import celery_app
@@ -14,7 +16,7 @@ router = APIRouter(
     tags=["Conciliação"]
 )
 
-@router.post("/upload", summary="Envia planilhas para conciliação em background")
+@router.post("/upload", summary="Envia planilhas para conciliação em background", response_model=UploadResponse)
 async def upload_files(
     extrato: UploadFile = File(..., description="Arquivo de Extrato Bancário (.xlsx ou .csv)"),
     razao: UploadFile = File(..., description="Arquivo de Razão Contábil (.xlsx ou .csv)"),
@@ -49,7 +51,7 @@ async def upload_files(
         "status": "processing"
     }
 
-@router.get("/status/{task_id}", summary="Consulta o status do processamento")
+@router.get("/status/{task_id}", summary="Consulta o status do processamento", response_model=TaskStatusResponse)
 async def check_status(task_id: str):
     """Verifica se o Celery já terminou de processar a conciliação."""
     task = celery_app.AsyncResult(task_id)

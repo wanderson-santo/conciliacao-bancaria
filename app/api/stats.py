@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from sqlalchemy import func
+from app.core.schemas import SummaryResponse
 
 from app.core.database import get_db
 from app.core.models import ConciliationJob
@@ -10,7 +11,7 @@ router = APIRouter(
     tags=["Estatísticas BI"]
 )
 
-@router.get("/summary", summary="Resumo de métricas para o Dashboard de BI")
+@router.get("/summary", summary="Resumo de métricas para o Dashboard de BI", response_model=SummaryResponse)
 def get_summary(db: Session = Depends(get_db)):
     """
     Retorna os dados agregados de todo o histórico de conciliações
