@@ -1,4 +1,4 @@
-***
+---
 
 # API Inteligente de Conciliação Bancária 🚀
 
@@ -9,8 +9,9 @@ Uma solução moderna, assíncrona e altamente escalável projetada para automat
 ## 📌 Resumo do Trabalho Desenvolvido
 
 O projeto evoluiu de um script local sequencial para uma arquitetura robusta de microsserviços dividida em camadas especialistas:
+
 1. **Camada de Entrada (FastAPI):** Recepção e validação estrita de schemas de planilhas (`.xlsx` e `.csv`) diretamente na memória RAM via buffers (`io.BytesIO`), eliminando gargalos de escrita em disco.
-2. **Motor Core Matemático (Pandas & NumPy):** Algoritmo otimizado de dupla validação. Busca imediata em tabelas Hash com complexidade $O(1)$ pareada com filtros vetorizados por janela de data no NumPy, com mecanismo de fallback estruturado (*Subset-Sum Limitado*) para identificar agrupamentos complexos de lançamentos.
+2. **Motor Core Matemático (Pandas & NumPy):** Algoritmo otimizado de dupla validação. Busca imediata em tabelas Hash com complexidade $O(1)$ pareada com filtros vetorizados por janela de data no NumPy, com mecanismo de fallback estruturado (_Subset-Sum Limitado_) para identificar agrupamentos complexos de lançamentos.
 3. **Escalabilidade (Celery & Redis):** Desacoplamento completo do processamento pesado da requisição HTTP. O usuário recebe um protocolo de rastreamento (`task_id`) instantaneamente, enquanto as filas são gerenciadas em background por trabalhadores especialistas.
 4. **Persistência & BI (PostgreSQL & SQLAlchemy):** Armazenamento estruturado de metadados de execução (linhas lidas, taxas de assertividade, volumetria) para servir de fundação analítica para painéis de Business Intelligence.
 5. **Cérebro de IA (Google Gemini):** Módulo de auditoria cognitiva que higieniza e anonimiza dados sensíveis (LGPD/Mapeamento via Regex de CPFs e CNPJs) antes de submeter pendências à IA, gerando pareceres técnicos automatizados sobre distorções contábeis.
@@ -88,7 +89,7 @@ Ative o ambiente virtual e suba a API HTTP com live-reload ativo:
 Bash
 
 
-poetry run uvicorn app.main:app --reload
+poetry run uvicorn main:app --reload
 A API estará acessível em http://127.0.0.1:8000. O ecossistema de documentação dinâmica e interativa (Swagger) estará disponível em http://127.0.0.1:8000/docs.
 
 4. Inicializar o Worker do Celery
@@ -133,3 +134,4 @@ Função: Healthcheck de verificação de atividade do servidor central.
 
 🔒 Segurança e Privacidade de Dados (LGPD)
 O projeto conta com um mecanismo ativo de higienização de string. Antes de qualquer tráfego de dados com o provedor de IA (Google Gemini), os campos textuais passam por um filtro baseado em expressões regulares complexas (Regex) que detectam e substituem CPFs e CNPJs pela tag padrão [CPF REMOVIDO] ou [CNPJ REMOVIDO], assegurando o sigilo bancário das operações.
+```
