@@ -7,6 +7,17 @@
 *.sln
 *.sw?
 
+# Ambientes Virtuais
+.venv/
+venv/
+env/
+
+# Configurações locais e segredos
+.env
+.env.*
+*.pem
+*.key
+
 # Sistema Operacional
 .DS_Store
 .DS_Store?
