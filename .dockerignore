@@ -1,0 +1,42 @@
+# Git
+.git
+.gitignore
+
+# Ambientes virtuais
+.venv/
+venv/
+env/
+
+# Cache Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Logs
+logs/
+*.log
+
+# Testes e cobertura
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDEs
+.vscode/
+.idea/
+
+# Arquivos temporários
+tmp/
+temp/
+
+# Variáveis de ambiente
+.env
+.env.*
+
+# Documentação local
+README.md
+
+# Build
+build/
+dist/
+*.egg-info/
