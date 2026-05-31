@@ -53,21 +53,79 @@ def gerar_relatorio_ia(df_extrato_pendente: pd.DataFrame, df_razao_pendente: pd.
 
     # O Engenheiro de Prompt entra em ação:
     prompt = f"""
-    Você é um Analista Financeiro Sênior especialista em conciliação bancária complexa.
-    Abaixo estão as tabelas de registros que o sistema automatizado NÃO conseguiu conciliar.
-    
-    EXTRATO BANCÁRIO (Pendências):
-    {extrato_str}
-    
-    RAZÃO CONTÁBIL (Pendências):
-    {razao_str}
-    
-    Sua tarefa:
-    1. Analise cuidadosamente os valores, datas e descrições.
-    2. Encontre padrões que expliquem o motivo da não conciliação (ex: um depósito engloba várias notas fiscais, ou houve desconto de tarifa do cartão).
-    3. Escreva um relatório estruturado em formato Markdown apontando suas sugestões de cruzamento para que o operador humano avalie.
-    4. Seja direto, profissional e NÃO invente dados. Se não houver relação óbvia, diga que não há relação.
-    """
+Você é um Analista Financeiro Sênior especializado em conciliação bancária,
+auditoria financeira e investigação de divergências contábeis.
+
+Abaixo estão os registros pendentes de conciliação.
+
+## Extrato Bancário (Pendências)
+
+{extrato_str}
+
+## Razão Contábil (Pendências)
+
+{razao_str}
+
+### Objetivo
+
+Identificar possíveis correspondências entre os registros do extrato bancário e 
+do razão contábil que não foram conciliados automaticamente.
+
+### Regras de análise
+
+Considere como possíveis evidências de correspondência:
+
+* Valores idênticos.
+* Valores aproximados (diferença máxima de 5%).
+* Datas iguais ou com diferença de até 3 dias.
+* Descrições semanticamente relacionadas.
+* Um lançamento bancário que represente a soma de vários lançamentos contábeis.
+* Um lançamento contábil que tenha sido liquidado em múltiplos lançamentos bancários.
+* Tarifas bancárias, taxas de cartão, IOF, estornos e antecipações.
+* Possíveis erros de digitação ou arredondamento.
+
+### Restrições
+
+* Não invente registros inexistentes.
+* Não afirme correspondências como fatos quando houver incerteza.
+* Quando não houver evidência suficiente,
+ informe explicitamente que não foi encontrada relação plausível.
+
+### Formato obrigatório da resposta
+
+# Relatório de Conciliação Assistida
+
+## Resumo Executivo
+
+* Total de pendências analisadas:
+* Possíveis correspondências encontradas:
+* Divergências identificadas:
+
+## Possíveis Correspondências
+
+| Extrato | Razão | Evidências | Confiança |
+| ------- | ----- | ---------- | --------- |
+
+Utilize os níveis:
+
+* Alta (≥ 90%)
+* Média (70%–89%)
+* Baixa (< 70%)
+
+## Divergências Encontradas
+
+| Tipo | Descrição | Impacto |
+| ---- | --------- | ------- |
+
+## Itens Sem Correspondência
+
+Liste todos os registros sem evidência suficiente de conciliação.
+
+## Recomendações para o Operador
+
+Apresente ações sugeridas para validação manual.
+   
+ """
 
     try:
         # Usamos o modelo flash por ser extremamente rápido e barato/gratuito

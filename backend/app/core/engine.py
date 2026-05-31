@@ -3,16 +3,12 @@ import numpy as np
 from itertools import combinations
 from collections import defaultdict
 
-# ==============================
 # CONFIGURAÇÕES (No futuro podem vir do front-end)
-# ==============================
 TOL = 0.01
 JANELA_DIAS = 5
 MAX_COMBINACOES = 8
 
-# ==============================
 # FUNÇÕES AUXILIARES E MATEMÁTICAS (Tarefas 3.2 e 3.3)
-# ==============================
 
 def arredondar(v):
     """Arredonda para centavos para evitar ruído de float na chave do dicionário."""
@@ -20,7 +16,7 @@ def arredondar(v):
 
 def subset_sum_limitado(valores: np.ndarray, target: float, max_r: int = MAX_COMBINACOES):
     """
-    Retorna lista de índices posicionais dentro de `valores` cuja soma ≈ target.
+    Retorna lista de índices posicionais dentro de `valores` cuja soma se aproxima de target.
     Usa early-exit e poda por soma máxima possível para cada tamanho r.
     """
     n = len(valores)
@@ -40,10 +36,7 @@ def subset_sum_limitado(valores: np.ndarray, target: float, max_r: int = MAX_COM
                 return list(combo)
     return None
 
-# ==============================
 # PRÉ-PROCESSAMENTO (Tarefa 3.1)
-# ==============================
-
 def preparar_dados(df_extrato: pd.DataFrame, df_razao: pd.DataFrame):
     """
     Recebe os DataFrames crus da API, normaliza tipos, remove nulos
@@ -70,9 +63,7 @@ def preparar_dados(df_extrato: pd.DataFrame, df_razao: pd.DataFrame):
 
     return df_extrato, df_razao, indice_valor
 
-# ==============================
 # MOTOR DE CONCILIAÇÃO PRINCIPAL (Tarefas 3.4 e 3.5)
-# ==============================
 
 def executar_conciliacao(df_extrato: pd.DataFrame, df_razao: pd.DataFrame, indice_valor: dict) -> dict:
     """
@@ -164,9 +155,7 @@ def executar_conciliacao(df_extrato: pd.DataFrame, df_razao: pd.DataFrame, indic
             "Status": "Conciliado"
         })
 
-    # ==============================
     # CRIAR DATAFRAMES FINAIS (Tarefa 3.5)
-    # ==============================
     df_conciliados = pd.DataFrame(resultados)
     
     razao_pendente = df_razao[~razao_concil].copy()

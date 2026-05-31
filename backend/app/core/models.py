@@ -5,7 +5,7 @@ from app.core.database import Base
 class ConciliationJob(Base):
     __tablename__ = "conciliation_jobs"
 
-    id = Column(String, primary_key=True, index=True) # Será o task_id do Celery
+    id = Column(String, primary_key=True, index=True) # task_id do Celery
     status = Column(String, default="processing")
     created_at = Column(DateTime, default=datetime.utcnow)
     
@@ -16,5 +16,5 @@ class ConciliationJob(Base):
     qtd_pendencias_extrato = Column(Integer, nullable=True)
     qtd_pendencias_razao = Column(Integer, nullable=True)
     
-    # Textos da Inteligência Artificial (Preencheremos na próxima etapa)
+    # Textos da Inteligência Artificial
     llm_report = Column(String, nullable=True)

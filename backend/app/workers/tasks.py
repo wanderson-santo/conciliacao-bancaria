@@ -42,17 +42,17 @@ def processar_conciliacao(self, extrato_data: list[dict], razao_data: list[dict]
             qtd_conciliados=len(resultados_dict["conciliados"]),
             qtd_pendencias_extrato=len(resultados_dict["extrato_pendentes"]),
             qtd_pendencias_razao=len(resultados_dict["razao_pendentes"]),
-            llm_report=relatorio_ia # <--- Salvando no banco!
+            llm_report=relatorio_ia # Salvando no banco!
         )
         db.add(novo_job)
         db.commit()
 
-        # 5. Serializar resultados (Agora enviamos o relatório junto)
+        # 5. Serializar resultados (enviar o relatório junto)
         resultados_serializados = {
             "conciliados": resultados_dict["conciliados"].to_dict(orient="records"),
             "razao_pendentes": resultados_dict["razao_pendentes"].to_dict(orient="records"),
             "extrato_pendentes": resultados_dict["extrato_pendentes"].to_dict(orient="records"),
-            "llm_report": relatorio_ia # <--- Enviando de volta para a API
+            "llm_report": relatorio_ia # Enviando de volta para a API
         }
 
         logger.info("Conciliação finalizada e salva no banco com sucesso.")

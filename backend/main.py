@@ -7,7 +7,7 @@ from app.api.stats import router as stats_router
 from app.core.database import engine, Base
 from app.core import models
 
-# Cria as tabelas no PostgreSQL se elas não existirem
+# Cria as tabelas no PostgreSQL se não existirem
 Base.metadata.create_all(bind=engine)
 
 # Instanciando a aplicação FastAPI com metadados para a documentação automática
@@ -20,18 +20,17 @@ app = FastAPI(
     version="1.0.0",
 )
 
-# --- ADICIONE ESTE BLOCO LOGO ABAIXO DO app = FastAPI() ---
 app.add_middleware(
     CORSMiddleware,
-    # Libera o acesso para o seu Vite rodando no localhost
+    # Libera o acesso para o Vite rodando no localhost
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"], 
     allow_credentials=True,
-    allow_methods=["*"], # Libera GET, POST, PUT, DELETE, etc
+    allow_methods=["*"], # Libera GET, POST, PUT, DELETE
     allow_headers=["*"], # Libera o envio de arquivos e chaves
 )
 
 app.include_router(conciliation_router)
-app.include_router(stats_router) # <--- Conectando a nova rota
+app.include_router(stats_router) # Conectando a nova rota
 
 
 @app.get("/health", summary="Health Check do Sistema", tags=["Sistema"])
