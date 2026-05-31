@@ -27,3 +27,7 @@ env/
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Arquivos de log
+logs/
+*.log
