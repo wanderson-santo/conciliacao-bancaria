@@ -1,10 +1,3 @@
-Aqui está o template estruturado para o **README do Front-end**. Ele foi pensado para manter o mesmo nível técnico e profissional do seu back-end, detalhando as tecnologias modernas que escolhemos e como a arquitetura das pastas foi organizada.
-
-Crie o arquivo **`README.md`** dentro da pasta **`frontend`** e cole o conteúdo abaixo:
-
----
-
-```markdown
 # 🖥️ Front-end: Interface de Conciliação Bancária
 
 Aplicação Single Page (SPA) moderna, reativa e tipada construída para gerenciar a interação do usuário com o motor de Inteligência Artificial e cruzamento de dados contábeis. Focada em performance, acessibilidade e feedback visual em tempo real.
